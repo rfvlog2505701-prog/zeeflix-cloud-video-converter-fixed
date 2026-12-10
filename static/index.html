@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f8ff">
+  <meta name="description" content="ZeeFlix Cloud Video Converter">
+  <title>ZeeFlix — Cloud Video Converter</title>
+  <link rel="stylesheet" href="./style.css?v=20261210-2">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ZeeFlix home">
+        <span class="brand-mark">Z</span>
+        <span class="brand-copy">
+          <strong>ZeeFlix</strong>
+          <small>CLOUD VIDEO CONVERTER</small>
+        </span>
+      </a>
+      <div class="engine-pill"><span class="engine-dot"></span> CPU ENGINE</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> SIMPLE. PRIVATE. POWERFUL.</div>
+        <h1>Convert videos.<br><span>Keep the quality.</span></h1>
+        <p class="hero-copy">Upload a video, choose your output settings, and let ZeeFlix handle the conversion on the cloud.</p>
+        <div class="app-status" id="appStatus" role="status" aria-live="polite">
+          <span class="status-dot"></span><span id="appStatusText">Starting converter…</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Video converter">
+        <div class="section-heading">
+          <div>
+            <span class="step-label">STEP 01</span>
+            <h2>Choose your video</h2>
+            <p>MP4, MKV, MOV, AVI, WebM and other supported formats.</p>
+          </div>
+          <span class="section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+
+        <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Choose or drop a video file">
+          <input type="file" id="fileInput" accept="video/*,.mp4,.mkv,.mov,.avi,.webm,.mpeg,.mpg,.mts,.m2ts,.ts,.flv,.wmv,.3gp" hidden>
+          <div class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 14v3.2A2.8 2.8 0 0 0 7.8 20h8.4a2.8 2.8 0 0 0 2.8-2.8V14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Drag &amp; drop your video here</h3>
+          <p>or choose a file from your device</p>
+          <button id="browseBtn" class="button button-soft" type="button">Browse files</button>
+          <span class="upload-footnote">Your video is processed by this Space's CPU.</span>
+        </div>
+
+        <div id="fileInfo" class="file-card hidden">
+          <div class="file-type-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 3.8A1.8 1.8 0 0 1 6.8 2h7.6L19 6.6v13.6a1.8 1.8 0 0 1-1.8 1.8H6.8A1.8 1.8 0 0 1 5 20.2V3.8Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 2v5h5M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="file-meta"><strong id="fileName">video.mp4</strong><span id="fileSize">0 MB</span></div>
+          <button id="removeFileBtn" class="icon-button" type="button" aria-label="Remove selected video" title="Remove video">×</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-heading settings-heading">
+          <div>
+            <span class="step-label">STEP 02</span>
+            <h2>Conversion settings</h2>
+            <p>Choose how your converted video should look.</p>
+          </div>
+          <span class="section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M13 4v6M7 14v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+        </div>
+
+        <div class="settings-grid">
+          <div class="field-group quality-field">
+            <label for="qualitySelect">Quality profile</label>
+            <select id="qualitySelect">
+              <option value="balanced" selected>Balanced</option>
+              <option value="high_compatibility">High compatibility</option>
+              <option value="high_quality">High quality</option>
+              <option value="smaller_file_size">Smaller file size</option>
+            </select>
+          </div>
+          <div class="field-group" id="watermarkPositionRow">
+            <label for="watermarkPositionSelect">Watermark position</label>
+            <select id="watermarkPositionSelect">
+              <option value="bottom_right" selected>Bottom right</option>
+              <option value="bottom_left">Bottom left</option>
+              <option value="top_right">Top right</option>
+              <option value="top_left">Top left</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="option-list">
+          <label class="option-row" for="watermarkCheck">
+            <span class="option-copy"><strong>ZeeFlix watermark</strong><small>Add a small brand mark to the video.</small></span>
+            <input type="checkbox" id="watermarkCheck" checked>
+            <span class="toggle" aria-hidden="true"></span>
+          </label>
+          <label class="option-row" for="multiResCheck">
+            <span class="option-copy"><strong>Multiple resolutions</strong><small>Generate available 360p, 480p, 720p and 1080p versions.</small></span>
+            <input type="checkbox" id="multiResCheck" checked>
+            <span class="toggle" aria-hidden="true"></span>
+          </label>
+          <label class="option-row" for="subtitlesCheck">
+            <span class="option-copy"><strong>Generate subtitles</strong><small>Create original-language and English subtitles.</small></span>
+            <input type="checkbox" id="subtitlesCheck" checked>
+            <span class="toggle" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-heading access-heading">
+          <div>
+            <span class="step-label">STEP 03 · ACCESS</span>
+            <h2>Converter access key</h2>
+            <p>Enter the same value saved as <code>CONVERTER_API_KEY</code> in your Space Secrets.</p>
+          </div>
+          <span class="lock-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="10" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+        </div>
+        <div class="key-entry">
+          <div class="key-input-wrap">
+            <input id="apiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your converter access key">
+            <button id="toggleKeyBtn" class="key-toggle" type="button">Show</button>
+          </div>
+          <button id="saveKeyBtn" class="button button-outline" type="button">Save for this tab</button>
+        </div>
+        <p class="key-help" id="keyHelp">The key is kept in this browser tab and sent to your Space in the X-API-Key request header. It is not written into the JavaScript file.</p>
+
+        <button id="convertBtn" class="button button-primary" type="button" disabled>
+          <span>Convert video</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div id="progressSection" class="progress-card hidden" aria-live="polite">
+          <div class="progress-top"><div><span class="step-label">CONVERSION STATUS</span><strong id="stageLabel">Waiting to start…</strong></div><strong id="progressPct" class="progress-number">0%</strong></div>
+          <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+          <p id="progressHint" class="progress-hint">Keep this tab open while your video is processing.</p>
+        </div>
+
+        <div id="errorSection" class="message-card error-card hidden" role="alert">
+          <span class="message-symbol">!</span><div><strong>Conversion could not start</strong><p id="errorText"></p></div>
+        </div>
+
+        <div id="resultSection" class="result-card hidden">
+          <div class="result-heading"><span class="success-mark">✓</span><div><strong>Output files</strong><p>Your files are ready as soon as each version finishes uploading.</p></div></div>
+          <div id="renditionsList" class="links-list"></div>
+          <div id="subtitlesList" class="links-list"></div>
+          <video id="previewVideo" class="preview-video hidden" controls playsinline></video>
+        </div>
+      </section>
+
+      <section class="trust-row" aria-label="Converter features">
+        <div><span class="trust-icon">01</span><span><strong>Server-side processing</strong><small>Runs on your Space</small></span></div>
+        <div><span class="trust-icon">02</span><span><strong>H.264 + AAC output</strong><small>MP4 compatibility</small></span></div>
+        <div><span class="trust-icon">03</span><span><strong>Progress tracking</strong><small>Live job status</small></span></div>
+      </section>
+    </main>
+
+    <footer class="footer"><span class="footer-brand">ZeeFlix</span><span>Cloud Video Converter</span></footer>
+  </div>
+
+  <noscript><div class="noscript-warning">Enable JavaScript to use the video converter.</div></noscript>
+  <script src="./app.js?v=20261210-2" defer onerror="document.getElementById('appStatusText').textContent='Could not load app.js. Check the static folder and refresh.'"></script>
+</body>
+</html>
